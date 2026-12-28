@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "name": "Treasure Chest",
+  "icon": "chest",
+  "drops": [
+    {
+      "name": "Coins",
+      "icon": "coin",
+      "rarity": "Common",
+      "weight": 6000
+    },
+    {
+      "name": "Luck Potion",
+      "icon": "potion",
+      "rarity": "Uncommon",
+      "weight": 2400
+    },
+    {
+      "name": "Sapphire",
+      "icon": "gem",
+      "rarity": "Rare",
+      "weight": 1100
+    },
+    {
+      "name": "Crystal Blade",
+      "icon": "sword",
+      "rarity": "Epic",
+      "weight": 450
+    },
+    {
+      "name": "Royal Crown",
+      "icon": "crown",
+      "rarity": "Legendary",
+      "weight": 48
+    },
+    {
+      "name": "Astral Shard",
+      "icon": "crystal",
+      "rarity": "Mythic",
+      "weight": 2
+    }
+  ],
+  "simulation": {
+    "rolls": 50000,
+    "luck": 2,
+    "seed": 12345
+  },
+  "economy": {
+    "baseCost": 35,
+    "costGrowth": 1.25,
+    "baseIncome": 3,
+    "incomeGrowth": 1.18,
+    "levels": 40
+  },
+  "rebirth": {
+    "count": 5,
+    "bonusPercent": 75,
+    "mode": "compound",
+    "firstCost": 250000,
+    "costGrowth": 2.3
+  }
+}

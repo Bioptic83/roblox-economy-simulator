@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="RollLab is an independent, offline Roblox economy and RNG simulator. Test drop tables, compare rolls, and plan upgrade and rebirth progression.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>RollLab · Roblox Economy &amp; RNG Simulator</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/charts.css">
+  <link rel="stylesheet" href="src/dialogs.css">
+  <link rel="stylesheet" href="src/responsive.css">
+  <script defer src="src/model.js"></script>
+  <script defer src="src/presets.js"></script>
+  <script defer src="src/format.js"></script>
+  <script defer src="src/icons.js"></script>
+  <script defer src="src/art.js"></script>
+  <script defer src="src/charts.js"></script>
+  <script defer src="src/ui.js"></script>
+  <script defer src="src/config.js"></script>
+  <script defer src="src/compare.js"></script>
+  <script defer src="src/planner.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to simulator</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <a href="#rng" class="brand" aria-label="RollLab home">
+        <img src="assets/mark.svg" alt="" width="38" height="38">RollLab
+      </a>
+      <nav aria-label="Calculators">
+        <a href="#rng" aria-current="page"><i data-icon="dice"></i>RNG Simulator</a>
+        <a href="#economy"><i data-icon="currency"></i>Economy</a>
+        <a href="#rebirths"><i data-icon="rebirth"></i>Rebirths</a>
+      </nav>
+      <div class="utilities">
+        <button id="import" class="btn" aria-label="Import configuration"><i data-icon="upload"></i><span>Import</span></button>
+        <button id="export" class="btn" aria-label="Export configuration"><i data-icon="download"></i><span>Export</span></button>
+        <span class="divider"></span>
+        <button id="help" class="icon-btn" aria-label="Simulator guide" title="Simulator guide"><i data-icon="help" data-size="22"></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    <noscript>Enable JavaScript to run RollLab. You can use the whole app offline.</noscript>
+    <div class="intro">
+      <div>
+        <h1 id="page-title">RNG Simulator</h1>
+        <p id="subtitle">Tune drop rates, adjust luck, and compare simulated rolls with expected odds.</p>
+      </div>
+      <div class="config-switcher">
+        <button type="button" class="btn" id="preset" aria-label="Choose configuration" aria-expanded="false"></button>
+        <button type="button" class="btn" id="reset" aria-label="Reset configuration" title="Reset configuration"><i data-icon="reset" data-size="19"></i></button>
+      </div>
+    </div>
+    <div id="storage-notice" hidden role="status"></div>
+
+    <section id="rng-view" class="view" aria-labelledby="page-title">
+      <div class="dashboard">
+        <section class="panel drops" aria-labelledby="drops-title">
+          <div class="panel-title">
+            <h2 id="drops-title"><i data-icon="layers"></i>Drop table <span class="count" id="drop-count"></span></h2>
+            <button id="add" class="btn soft"><i data-icon="plus"></i>Add drop</button>
+          </div>
+          <div class="drops-scroll">
+            <table class="drop-table">
+              <thead><tr>
+                <th scope="col">Drop</th>
+                <th scope="col" class="rarity-col">Rarity</th>
+                <th scope="col">Weight <button class="info" aria-label="How weights work" data-tip="A relative value. Twice the weight gives twice the chance at the same rarity. Zero disables a drop."><i data-icon="info"></i></button></th>
+                <th scope="col">Chance <button class="info" aria-label="How chances work" data-tip="Chance per roll after luck. Each drop’s adjusted weight is divided by the sum of all adjusted weights."><i data-icon="info"></i></button></th>
+                <th scope="col"><span class="sr-only">Actions</span></th>
+              </tr></thead>
+              <tbody id="drop-rows"></tbody>
+              <tfoot><tr>
+                <th scope="row">Total</th>
+                <td class="rarity-col"></td>
+                <td id="total-weight"></td>
+                <td id="total-chance"></td>
+                <td></td>
+              </tr></tfoot>
+            </table>
+          </div>
+          <p class="input-error" id="drop-error" role="alert" hidden></p>
+          <div id="table-hint" hidden></div>
+        </section>
+
+        <section class="panel settings" aria-labelledby="sim-title">
+          <div class="panel-title">
+            <h2 id="sim-title"><i data-icon="sliders"></i>Simulation settings</h2>
+            <button id="seed" class="text-btn" aria-label="Random seed settings"></button>
+          </div>
+          <div class="fields">
+            <div class="field">
+              <label for="rolls">Number of rolls</label>
+              <div class="input-wrap">
+                <input type="text" inputmode="numeric" id="rolls" maxlength="12" autocomplete="off" spellcheck="false" aria-describedby="settings-error">
+                <button class="icon-btn" type="button" id="roll-options" aria-label="Choose roll count" aria-expanded="false"><i data-icon="down"></i></button>
+              </div>
+            </div>
+            <div class="field luck-field">
+              <span class="field-label"><label for="luck">Luck multiplier</label>
+                <button class="info" aria-label="How luck works" data-tip="Each weight is multiplied by luck raised to the rarity rank divided by 5. At 1×, odds follow the raw weights. Higher luck favors rarer drops."><i data-icon="info"></i></button>
+              </span>
+              <div class="range-row">
+                <input type="range" id="luck" min="1" max="100" step="1" aria-label="Luck multiplier slider">
+                <label class="readout">
+                  <input type="text" id="luck-value" inputmode="decimal" aria-label="Luck multiplier value" aria-describedby="settings-error" maxlength="8" autocomplete="off"><span>×</span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <p class="input-error" id="settings-error" role="alert" hidden></p>
+          <button class="btn primary" id="run" aria-keyshortcuts="Control+Enter Meta+Enter"><i data-icon="play"></i>Run simulation</button>
+        </section>
+
+        <section class="panel distribution" aria-labelledby="distribution-title">
+          <div class="panel-title">
+            <h2 id="distribution-title"><i data-icon="pie"></i>Drop distribution</h2>
+            <div class="segments" aria-label="Distribution chart type" role="group">
+              <button id="donut-view" aria-pressed="true" aria-label="Donut chart" title="Donut chart"><i data-icon="donut"></i></button>
+              <button id="bar-view" aria-pressed="false" aria-label="Bar chart" title="Bar chart"><i data-icon="bars"></i></button>
+            </div>
+          </div>
+          <div id="distribution-chart"></div>
+        </section>
+      </div>
+
+      <section class="panel results" aria-labelledby="results-title">
+        <div class="panel-title">
+          <h2 id="results-title"><i data-icon="table"></i>Roll breakdown</h2>
+          <div class="tool-group">
+            <span id="run-status" class="muted"></span>
+            <button id="results-csv" class="btn small"><i data-icon="download"></i>Export CSV</button>
+          </div>
+        </div>
+        <div class="scroll-table" tabindex="0" role="region" aria-label="Roll counts and probabilities">
+          <table class="data-table">
+            <thead><tr>
+              <th scope="col">Drop</th><th scope="col">Odds</th>
+              <th scope="col">Expected rolls</th><th scope="col">Simulated rolls</th>
+              <th scope="col">Difference</th><th scope="col">At least one <button class="info" aria-label="How to read at least one" data-tip="Probability of this drop appearing one or more times in the selected number of independent rolls."><i data-icon="info"></i></button></th>
+            </tr></thead>
+            <tbody id="result-rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel explorer" aria-labelledby="explorer-title">
+        <div class="panel-title">
+          <h2 id="explorer-title"><i data-icon="sparkles"></i>Luck explorer</h2>
+          <div class="tool-group">
+            <select id="explorer-drop" aria-label="Drop to explore"></select>
+            <button id="compare" class="btn soft"><i data-icon="shuffle"></i>Compare rolls</button>
+          </div>
+        </div>
+        <div id="explorer-content">
+          <div id="luck-chart" class="line-chart"></div>
+          <div id="luck-summary"></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="economy-view" class="view planner" aria-labelledby="page-title" hidden></section>
+    <section id="rebirths-view" class="view planner" aria-labelledby="page-title" hidden></section>
+  </main>
+  <footer class="shell site-footer">
+    <span>RollLab <span aria-hidden="true">·</span> Roblox Economy &amp; RNG Simulator</span>
+    <span>Independent, open-source tool <span aria-hidden="true">·</span> MIT License</span>
+  </footer>
+  <div id="flyout" hidden></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="tooltip" role="tooltip" hidden></div>
+  <div id="notice" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

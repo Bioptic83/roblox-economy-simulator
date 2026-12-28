@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "name": "Enchanted Grove",
+  "icon": "frog",
+  "drops": [
+    {
+      "name": "Pond Frog",
+      "icon": "frog",
+      "rarity": "Common",
+      "weight": 75
+    },
+    {
+      "name": "Honey Bee",
+      "icon": "bee",
+      "rarity": "Uncommon",
+      "weight": 18
+    },
+    {
+      "name": "Moon Crystal",
+      "icon": "crystal",
+      "rarity": "Rare",
+      "weight": 5.5
+    },
+    {
+      "name": "Wishing Star",
+      "icon": "star",
+      "rarity": "Legendary",
+      "weight": 1.5
+    }
+  ],
+  "simulation": {
+    "rolls": 25000,
+    "luck": 1.5,
+    "seed": 42
+  },
+  "economy": {
+    "baseCost": 10,
+    "costGrowth": 1.14,
+    "baseIncome": 2,
+    "incomeGrowth": 1.12,
+    "levels": 15
+  },
+  "rebirth": {
+    "count": 8,
+    "bonusPercent": 25,
+    "mode": "additive",
+    "firstCost": 3000,
+    "costGrowth": 1.35
+  }
+}

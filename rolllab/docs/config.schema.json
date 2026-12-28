@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RollLab configuration, version 1",
+  "description": "Each drop name must also be unique after trimming, NFC normalization and lowercasing. The app enforces that additional rule.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "name",
+    "icon",
+    "drops",
+    "simulation",
+    "economy",
+    "rebirth"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48,
+      "pattern": "^(?!.*[\\u0000-\\u001F\\u007F-\\u009F\\u2028\\u2029\\u202A-\\u202E\\u2066-\\u2069])(?=.*\\S).*$"
+    },
+    "icon": {
+      "$ref": "#/$defs/icon"
+    },
+    "drops": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/drop"
+      },
+      "contains": {
+        "type": "object",
+        "properties": {
+          "weight": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "weight"
+        ]
+      }
+    },
+    "simulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rolls",
+        "luck",
+        "seed"
+      ],
+      "properties": {
+        "rolls": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "luck": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            }
+          ]
+        }
+      }
+    },
+    "economy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baseCost",
+        "costGrowth",
+        "baseIncome",
+        "incomeGrowth",
+        "levels"
+      ],
+      "properties": {
+        "baseCost": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1000000000
+        },
+        "costGrowth": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "baseIncome": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1000000000
+        },
+        "incomeGrowth": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "levels": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      }
+    },
+    "rebirth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "count",
+        "bonusPercent",
+        "mode",
+        "firstCost",
+        "costGrowth"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50
+        },
+        "bonusPercent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "mode": {
+          "enum": [
+            "additive",
+            "compound"
+          ]
+        },
+        "firstCost": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1000000000000
+        },
+        "costGrowth": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10
+        }
+      }
+    }
+  },
+  "$defs": {
+    "icon": {
+      "enum": [
+        "dog",
+        "bunny",
+        "fox",
+        "wolf",
+        "dragon",
+        "cat",
+        "frog",
+        "bee",
+        "egg",
+        "coin",
+        "gem",
+        "potion",
+        "sword",
+        "chest",
+        "star",
+        "crown",
+        "crystal",
+        "box"
+      ]
+    },
+    "drop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "icon",
+        "rarity",
+        "weight"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^(?!.*[\\u0000-\\u001F\\u007F-\\u009F\\u2028\\u2029\\u202A-\\u202E\\u2066-\\u2069])(?=.*\\S).*$"
+        },
+        "icon": {
+          "$ref": "#/$defs/icon"
+        },
+        "rarity": {
+          "enum": [
+            "Common",
+            "Uncommon",
+            "Rare",
+            "Epic",
+            "Legendary",
+            "Mythic"
+          ]
+        },
+        "weight": {
+          "anyOf": [
+            {
+              "const": 0
+            },
+            {
+              "type": "number",
+              "minimum": 0.001,
+              "maximum": 1000000000
+            }
+          ]
+        }
+      }
+    }
+  }
+}

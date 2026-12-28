@@ -1,0 +1,21 @@
+{
+  "name": "rolllab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An offline Roblox economy and weighted drop simulator for game developers.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "test:browser": "node tests/browser.cjs",
+    "examples": "node scripts/write-examples.cjs",
+    "portable": "node scripts/portable.cjs",
+    "screenshots": "node scripts/screenshots.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.62.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

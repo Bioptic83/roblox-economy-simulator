@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "name": "Starter Egg",
+  "icon": "egg",
+  "drops": [
+    {
+      "name": "Dog",
+      "icon": "dog",
+      "rarity": "Common",
+      "weight": 450
+    },
+    {
+      "name": "Bunny",
+      "icon": "bunny",
+      "rarity": "Uncommon",
+      "weight": 270
+    },
+    {
+      "name": "Fox",
+      "icon": "fox",
+      "rarity": "Rare",
+      "weight": 150
+    },
+    {
+      "name": "Ice Wolf",
+      "icon": "wolf",
+      "rarity": "Epic",
+      "weight": 80
+    },
+    {
+      "name": "Sun Dragon",
+      "icon": "dragon",
+      "rarity": "Legendary",
+      "weight": 40
+    },
+    {
+      "name": "Void Cat",
+      "icon": "cat",
+      "rarity": "Mythic",
+      "weight": 10
+    }
+  ],
+  "simulation": {
+    "rolls": 10000,
+    "luck": 1,
+    "seed": null
+  },
+  "economy": {
+    "baseCost": 100,
+    "costGrowth": 1.2,
+    "baseIncome": 5,
+    "incomeGrowth": 1.15,
+    "levels": 25
+  },
+  "rebirth": {
+    "count": 3,
+    "bonusPercent": 50,
+    "mode": "additive",
+    "firstCost": 100000,
+    "costGrowth": 2
+  }
+}
